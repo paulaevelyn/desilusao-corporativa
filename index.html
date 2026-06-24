@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O que estou vivendo no trabalho? — Psicoterapia e Afins</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #D96C63;
+    --coral-light: #fdf0ee;
+    --mint: #5E7D73;
+    --mint-light: #EBF2F0;
+    --sand: #F5F0E8;
+    --graphite: #3D3D3A;
+    --ink: #1F1F1D;
+    --muted: #6B6B67;
+    --faint: #ABA9A4;
+    --border: #DEDAD2;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Lato', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: #fff; color: var(--graphite); font-size: 15px; line-height: 1.7; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 24px 56px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── WELCOME ── */
+  .welcome-header {
+    background: var(--sand);
+    padding: 40px 32px 32px;
+    border-bottom: 3px solid var(--coral);
+    margin: 0 -24px 32px;
+  }
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 14px; }
+  .welcome-title { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--ink); line-height: 1.3; margin-bottom: 12px; }
+  .welcome-title em { color: var(--mint); font-style: italic; }
+  .welcome-sub { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 480px; }
+  .welcome-body p { font-size: 14px; color: var(--graphite); line-height: 1.75; margin-bottom: 12px; }
+  .welcome-body { margin-bottom: 24px; }
+  .notice { padding: 14px 18px; background: var(--mint-light); border-left: 3px solid var(--mint); border-radius: 0 3px 3px 0; font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 28px; }
+  .btn-primary { display: inline-block; background: var(--coral); color: #fff; border: none; padding: 14px 32px; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; border-radius: 3px; transition: background 0.2s; }
+  .btn-primary:hover { background: #c45e55; }
+
+  /* ── QUESTIONNAIRE ── */
+  .q-progress-bar { height: 3px; background: var(--border); margin: 0 -24px 32px; }
+  .q-progress-fill { height: 100%; background: var(--coral); transition: width 0.4s ease; }
+  .q-group { margin-bottom: 36px; }
+  .q-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .q-item { margin-bottom: 22px; }
+  .q-text { font-size: 14px; color: var(--ink); line-height: 1.65; margin-bottom: 10px; }
+  .q-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .q-option input { display: none; }
+  .q-option label { display: block; text-align: center; padding: 8px 4px; font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 3px; cursor: pointer; transition: all 0.15s; line-height: 1.3; }
+  .q-option input:checked + label { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 700; }
+  .q-option label:hover { border-color: var(--coral); color: var(--coral); }
+  .btn-submit { display: block; width: 100%; background: var(--ink); color: #fff; border: none; padding: 16px; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; border-radius: 3px; margin-top: 32px; transition: background 0.2s; }
+  .btn-submit:hover { background: #333; }
+  .q-warning { font-size: 12px; color: var(--coral); text-align: center; margin-top: 10px; display: none; }
+
+  /* ── RESULTS ── */
+  .r-header { background: var(--ink); padding: 32px; margin: 0 -24px 32px; }
+  .r-header .eyebrow { color: var(--coral); }
+  .r-header-title { font-family: var(--serif); font-size: 22px; font-weight: 400; color: #fff; line-height: 1.35; margin-bottom: 10px; }
+  .r-header-sub { font-size: 13px; color: rgba(245,240,232,0.6); line-height: 1.65; }
+  .r-section-title { font-family: var(--serif); font-size: 19px; font-weight: 400; color: var(--ink); margin-bottom: 20px; }
+  .r-section-title em { color: var(--mint); font-style: italic; }
+
+  /* BARS */
+  .r-bars { margin-bottom: 40px; }
+  .r-bar-item { margin-bottom: 14px; }
+  .r-bar-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .r-bar-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .r-bar-pct { font-size: 12px; color: var(--muted); }
+  .r-bar-track { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .r-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .r-bar-fill.high { background: var(--coral); }
+  .r-bar-fill.mid { background: #C8A882; }
+  .r-bar-fill.low { background: var(--mint); }
+
+  /* DIMENSION CARDS */
+  .r-cards { margin-bottom: 32px; }
+  .r-card { border: 1px solid var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+  .r-card.high { border-left: 3px solid var(--coral); }
+  .r-card.mid { border-left: 3px solid #C8A882; }
+  .r-card-top { padding: 20px 24px 16px; }
+  .r-card-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .r-card.high .r-card-tag { color: var(--coral); }
+  .r-card.mid .r-card-tag { color: #9E7A50; }
+  .r-card-name { font-family: var(--serif); font-size: 17px; color: var(--ink); margin-bottom: 10px; line-height: 1.3; }
+  .r-card-explain { font-size: 14px; color: var(--graphite); line-height: 1.75; }
+
+  .r-card-reflect {
+    background: var(--sand);
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .r-card-reflect-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .r-card-reflect ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .r-card-reflect ul li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; font-size: 13px; color: var(--graphite); line-height: 1.65; font-style: italic; }
+  .r-card-reflect ul li::before { content: '·'; color: var(--mint); font-size: 18px; line-height: 1.2; }
+
+  .r-card-suggest {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+  .r-card-suggest-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mint); margin-bottom: 10px;
+  }
+  .r-card-suggest p { font-size: 13px; color: var(--graphite); line-height: 1.75; }
+
+  /* SYNTHESIS */
+  .r-synthesis { background: var(--ink); border-radius: 3px; padding: 28px 32px; margin-bottom: 28px; }
+  .r-synthesis .eyebrow { color: var(--coral); margin-bottom: 16px; }
+  .r-synthesis p { font-size: 14px; color: rgba(245,240,232,0.85); line-height: 1.8; margin-bottom: 14px; }
+  .r-synthesis p:last-child { margin-bottom: 0; }
+  .r-synthesis p strong { color: #fff; }
+  .r-synthesis p em { color: #a8c8c0; font-style: italic; }
+
+  /* NEXT STEP */
+  .r-next { border: 1px solid var(--border); border-radius: 3px; padding: 20px 24px; margin-bottom: 24px; background: var(--mint-light); }
+  .r-next-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); margin-bottom: 12px; }
+  .r-next p { font-size: 14px; color: var(--graphite); line-height: 1.75; }
+
+  /* CRISIS */
+  .r-crisis { padding: 14px 18px; background: #f8f8f6; border: 1px solid var(--border); border-radius: 3px; margin-bottom: 20px; }
+  .r-crisis p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .r-crisis a { color: var(--mint); }
+
+  .btn-restart { display: block; width: 100%; background: none; border: 1px solid var(--border); color: var(--muted); padding: 12px; font-family: var(--sans); font-size: 13px; cursor: pointer; border-radius: 3px; transition: all 0.15s; text-align: center; margin-bottom: 12px; }
+  .btn-restart:hover { border-color: var(--graphite); color: var(--graphite); }
+  .r-footer { font-size: 11px; color: var(--faint); text-align: center; line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .q-options { grid-template-columns: repeat(2, 1fr); }
+    .welcome-title { font-size: 22px; }
+    .r-header, .welcome-header { padding: 28px 20px; }
+    .r-card-top, .r-card-reflect, .r-card-suggest { padding: 16px 18px; }
+    .r-synthesis { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- WELCOME -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-header">
+      <div class="eyebrow">Psicoterapia e Afins · Recurso de reflexão</div>
+      <h1 class="welcome-title">O que estou vivendo<br><em>no trabalho?</em></h1>
+      <p class="welcome-sub">Um recurso psicoeducativo para ajudar a nomear o que você está sentindo e compreender os mecanismos por trás disso.</p>
+    </div>
+    <div class="welcome-body">
+      <p>Às vezes o mal-estar no trabalho é difícil de nomear. Não é bem burnout. Não é só cansaço. Mas algo está pesando de um jeito que não passa com descanso ou fim de semana.</p>
+      <p>Este recurso mapeia seis dimensões que a psicologia do trabalho identifica no sofrimento profissional. Ao final, você recebe um perfil com o que está mais ativo no que você descreveu, reflexões para explorar e o que a psicologia sugere sobre cada padrão.</p>
+      <p>Responda com base em como você tem se sentido nos últimos meses, não num dia específico.</p>
+    </div>
+    <div class="notice">
+      Este recurso é informativo e não substitui avaliação clínica. Se você está em sofrimento intenso, considere conversar com um profissional de saúde mental.
+    </div>
+    <button class="btn-primary" onclick="startQuestionnaire()">Começar a reflexão</button>
+  </div>
+
+  <!-- QUESTIONNAIRE -->
+  <div class="screen" id="screen-questions">
+    <div class="q-progress-bar"><div class="q-progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div id="questions-container"></div>
+    <button class="btn-submit" onclick="submitQuestionnaire()">Ver meu perfil</button>
+    <p class="q-warning" id="q-warning">Responda todas as afirmações para continuar.</p>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="screen-results">
+    <div class="r-header">
+      <div class="eyebrow">Seu perfil</div>
+      <div class="r-header-title" id="r-title"></div>
+      <div class="r-header-sub">Baseado nas suas respostas. Não é diagnóstico: é um mapa para reflexão.</div>
+    </div>
+    <div class="r-section-title">As seis <em>dimensões</em></div>
+    <div class="r-bars" id="r-bars"></div>
+    <div class="r-section-title">O que esses <em>padrões indicam</em></div>
+    <div class="r-cards" id="r-cards"></div>
+    <div class="r-synthesis" id="r-synthesis"></div>
+    <div class="r-next" id="r-next"></div>
+    <div class="r-crisis">
+      <p><strong>Se você está em sofrimento intenso:</strong> o CVV atende 24h pelo telefone <strong>188</strong> ou em <a href="https://cvv.org.br" target="_blank">cvv.org.br</a>. Conversar com um psicólogo pode fazer diferença quando o peso fica grande demais para carregar sozinha.</p>
+    </div>
+    <button class="btn-restart" onclick="restart()">Refazer a reflexão</button>
+    <p class="r-footer">Psicoterapia e Afins · psicoterapiaeafins.com.br · Recurso informativo, não diagnóstico.</p>
+  </div>
+
+</div>
+<script>
+const GROUPS = [
+  {
+    id: 'exaustao', label: 'Energia e disposição', name: 'Exaustão',
+    questions: [
+      'Você termina os dias de trabalho sem energia para mais nada, mesmo quando a jornada foi "normal".',
+      'Você sente um distanciamento crescente das tarefas que antes te engajavam.',
+      'Você sente que a qualidade do que entrega está caindo, mesmo quando se esforça.'
+    ]
+  },
+  {
+    id: 'sentido', label: 'Sentido e direção', name: 'Ruptura de sentido',
+    questions: [
+      'Quando conquista algo no trabalho, a satisfação dura pouco ou não chega de verdade.',
+      'É difícil explicar o que você quer do trabalho além de "que faça sentido de alguma forma".',
+      'A ideia de mudar de empresa ou cargo não parece que resolveria o que você está sentindo.'
+    ]
+  },
+  {
+    id: 'reconhecimento', label: 'Reconhecimento', name: 'Reconhecimento',
+    questions: [
+      'Você tem a sensação de que o que é valorizado no seu trabalho é sua utilidade ou desempenho, não quem você é.',
+      'O reconhecimento que você recebe parece condicional: existe enquanto você entrega resultados.'
+    ]
+  },
+  {
+    id: 'agir', label: 'Qualidade do trabalho', name: 'Poder de agir',
+    questions: [
+      'Você frequentemente sabe como fazer algo melhor, mas processos ou decisões da organização impedem isso.',
+      'A distância entre o trabalho que você faz e o que considera realmente bom tem crescido.'
+    ]
+  },
+  {
+    id: 'seguranca', label: 'Ambiente relacional', name: 'Segurança psicológica',
+    questions: [
+      'Você evita dizer o que realmente pensa em reuniões ou conversas com lideranças.',
+      'No seu ambiente de trabalho, demonstrar dúvida, discordar ou admitir incerteza tem custo real.'
+    ]
+  },
+  {
+    id: 'interior', label: 'Vida interior', name: 'Vida interior',
+    questions: [
+      'É difícil saber o que você quer ou sente quando não está respondendo a uma demanda do trabalho.',
+      'A versão de si que aparece no trabalho é bem diferente de quem você sente que é de verdade.'
+    ]
+  }
+];
+
+const SCALE = ['Raramente', 'Às vezes', 'Com frequência', 'Quase sempre'];
+
+const READINGS = {
+  exaustao: {
+    name: 'Exaustão',
+    high: {
+      explain: 'O padrão que você descreveu é consistente com o que a psicologia chama de burnout: uma resposta do sistema nervoso a demandas que excederam sistematicamente a capacidade de recuperação. O sinal mais importante não é o cansaço em si, mas o fato de que o descanso não restaura. Isso não é fraqueza — é o efeito fisiológico de uma carga que não encontrou espaço para ser processada.',
+      reflect: [
+        'Quando foi a última vez que você descansou de verdade — sem culpa, sem agenda, sem a sensação de que deveria estar fazendo outra coisa?',
+        'O que acontece internamente quando você tenta parar?'
+      ],
+      suggest: 'A pesquisa mais recente sobre burnout mostra que a recuperação não é passiva. O sistema nervoso precisa de períodos sem demanda ativa: sem tela, sem lista, sem produção. Isso pode gerar ansiedade no início — o que é, em si, uma informação relevante sobre o quanto o sistema aprendeu a funcionar sem parar. Nomear essa dificuldade de parar pode ser um começo mais honesto do que adicionar mais uma prática de bem-estar à agenda.'
+    },
+    mid: {
+      explain: 'Há sinais de exaustão presentes, mas não configurando ainda o padrão completo de esgotamento. Pode ser um estado de alerta precoce que vale observar, especialmente se combinado com outros padrões.',
+      reflect: [
+        'Você consegue identificar o que mais consome sua energia no momento?',
+        'O que você abriu mão em termos de recuperação para manter o ritmo atual?'
+      ],
+      suggest: 'Uma pergunta útil aqui: o que você precisaria remover da sua agenda para que ela coubesse no seu nível real de energia — não no nível de energia que você gostaria de ter? A diferença entre os dois costuma ser reveladora.'
+    }
+  },
+  sentido: {
+    name: 'Ruptura de sentido',
+    high: {
+      explain: 'O que você descreveu aponta para algo que vai além do cansaço: uma ruptura entre o que o trabalho prometia oferecer e o que ele de fato entrega. Quando a satisfação não vem mesmo depois de conquistar, quando mudar de cargo não parece a resposta, isso sinaliza que o problema não é logístico. É identitário. Algo que sustentava o sentido do esforço deixou de funcionar.',
+      reflect: [
+        'O que o trabalho representava para você antes de começar a sentir isso? O que ele prometia ser?',
+        'O que mudou: o trabalho, você, o contexto — ou as três coisas ao mesmo tempo?'
+      ],
+      suggest: 'Desilusão raramente é sobre um cargo ou uma empresa específica. Ela costuma apontar para algo mais fundamental: o que você precisava que esse trabalho fosse, e o que ele não consegue mais ser. Nomear isso com precisão, antes de tentar resolver, costuma ser o passo mais útil. A pergunta não é "o que devo fazer agora?" mas "o que eu achei que estava construindo, e o que de fato estava construindo?"'
+    },
+    mid: {
+      explain: 'Há questionamentos de sentido presentes, mas não configurando ainda uma ruptura completa. Pode ser um momento de transição ou de revisão que está em curso.',
+      reflect: [
+        'O que ainda faz sentido no seu trabalho atual?',
+        'O que você gostaria que fizesse sentido e não faz mais?'
+      ],
+      suggest: 'Momentos de questionamento de sentido não são necessariamente sinais de problema. Às vezes são sinais de desenvolvimento: o que funcionava antes não é mais suficiente. A pergunta útil é distinguir se é um sentido que precisa ser renovado — ou um sentido que se foi de vez.'
+    }
+  },
+  reconhecimento: {
+    name: 'Reconhecimento',
+    high: {
+      explain: 'O pesquisador Christophe Dejours identificou que o reconhecimento é uma necessidade psicológica real no trabalho, não um detalhe motivacional. Quando o que é valorizado é o seu desempenho e não quem você é, quando o reconhecimento existe enquanto você entrega, há um custo para a identidade que se acumula silenciosamente ao longo do tempo.',
+      reflect: [
+        'O que você precisaria receber como reconhecimento que vai além de elogio por resultado?',
+        'Você consegue se reconhecer no próprio trabalho, independente do que os outros dizem sobre ele?'
+      ],
+      suggest: 'Uma reflexão que Dejours propõe: o reconhecimento genuíno acontece em duas direções — da qualidade do que foi feito, e de que quem fez tem valor além do que produz. Uma pergunta útil: o que você faria diferente no trabalho se soubesse que ninguém estava avaliando? A resposta costuma revelar onde o reconhecimento genuíno ainda está vivo, mesmo que seja só interno.'
+    },
+    mid: {
+      explain: 'Há alguma percepção de reconhecimento condicional, mas não de forma dominante. Está presente como fator e vale nomear.',
+      reflect: [
+        'Em que momentos você sente que é reconhecida pelo que é, e não só pelo que entrega?',
+        'Como você se reconhece no seu próprio trabalho?'
+      ],
+      suggest: 'O reconhecimento externo tem limites como fonte de sustentação da identidade. Uma pergunta útil: o que você precisaria sentir sobre o próprio trabalho, independentemente do que recebe de volta?'
+    }
+  },
+  agir: {
+    name: 'Poder de agir',
+    high: {
+      explain: 'O psicólogo Yves Clot chamou de "atividade impedida" o sofrimento que vem não do excesso de trabalho, mas de ser impedida de fazer um trabalho que você considera bom. Quando há uma distância crescente entre o que é feito e o que poderia ser feito, há um esvaziamento que vai além do cansaço — é o esvaziamento de algo que dava sentido ao esforço.',
+      reflect: [
+        'Quando foi a última vez que você fez um trabalho que considerou realmente bom, segundo seus próprios critérios?',
+        'O que te impede de fazer esse trabalho com mais frequência?'
+      ],
+      suggest: 'Clot propõe que nomear a distância entre o trabalho prescrito e o trabalho que você consideraria bom — mesmo que seja só para si mesma, internamente — é um ato de saúde psíquica. Não é reclamação: é manter vivo o critério interno de qualidade. Uma reflexão útil: quais partes do seu trabalho ainda permitem exercer esse critério? E quais o bloqueiam sistematicamente?'
+    },
+    mid: {
+      explain: 'Há algum nível de impedimento percebido, mas não configurando o padrão completo. Presente como fator.',
+      reflect: [
+        'Em que partes do seu trabalho você ainda consegue fazer algo que considera bom?',
+        'O que impede isso nas áreas em que não consegue?'
+      ],
+      suggest: 'Uma distinção útil: você está impedida por fatores externos (processos, decisões, recursos) ou por algo interno (medo, insegurança, hábito)? A distinção importa porque as respostas são diferentes.'
+    }
+  },
+  seguranca: {
+    name: 'Segurança psicológica',
+    high: {
+      explain: 'A pesquisadora Amy Edmondson documentou que ambientes onde é custoso discordar, admitir incerteza ou dizer o que se pensa instalam, ao longo do tempo, um processo de supressão crônica da própria voz. Isso não é apenas um problema de cultura organizacional — é um fator que contribui diretamente para o distanciamento de si mesmo dentro do trabalho.',
+      reflect: [
+        'O que você deixa de dizer no trabalho com mais frequência? Para quem?',
+        'Em que outros contextos da sua vida você se sente livre para discordar, questionar ou admitir que não sabe?'
+      ],
+      suggest: 'Ambientes com baixa segurança psicológica instalam, com o tempo, um hábito de auto-silenciamento que pode se estender para além do trabalho. Uma reflexão útil: o custo de falar que você percebe é real hoje, ou é uma expectativa aprendida que ficou mesmo que o ambiente tenha mudado? Em alguns casos, o custo foi real um dia — e o hábito de silêncio permaneceu.'
+    },
+    mid: {
+      explain: 'Há algum nível de inibição percebida no ambiente, mas não de forma dominante. Com potencial de acúmulo ao longo do tempo.',
+      reflect: [
+        'Em que situações específicas você sente mais dificuldade de falar o que pensa?',
+        'O que você teme que aconteceria se falasse?'
+      ],
+      suggest: 'Nomear o custo específico que você percebe em falar — e questionar se ele é real ou esperado — pode ser uma reflexão útil antes de qualquer decisão sobre o ambiente.'
+    }
+  },
+  interior: {
+    name: 'Vida interior',
+    high: {
+      explain: 'O que você descreveu aponta para o que o psicanalista Winnicott chamaria de erosão da vida interior: quando a capacidade de sentir o próprio desejo e de reconhecer a própria insatisfação vai sendo substituída, gradualmente, pela capacidade de responder ao que o ambiente exige. Quando é difícil saber o que você quer fora das demandas do trabalho, isso é um sinal que pede atenção.',
+      reflect: [
+        'Fora do trabalho e das obrigações, o que você genuinamente deseja? (Se a resposta não vier com facilidade, isso também é uma informação importante.)',
+        'Quando foi a última vez que você fez algo sem que ninguém tivesse pedido, esperado ou avaliado?'
+      ],
+      suggest: 'A reconexão com a vida interior não acontece através de mais produtividade ou práticas de bem-estar estruturadas. Ela precisa de tempo não estruturado — que não tem objetivo, que não produz nada mensurável. Isso pode gerar ansiedade no início, o que é, em si, uma informação sobre o quanto o funcionamento está condicionado a sempre estar respondendo a algo. Começar pequeno: um momento por dia que não precisa produzir nada.'
+    },
+    mid: {
+      explain: 'Há algum grau de dificuldade de acesso à vida interior, mas não de forma dominante ainda.',
+      reflect: [
+        'O que você faz por prazer, sem nenhuma utilidade além do prazer em si?',
+        'Como você se sente quando não tem nada para fazer?'
+      ],
+      suggest: 'Uma pergunta simples mas reveladora: quando você tem tempo livre não planejado, o que naturalmente acontece? E como se sente fazendo isso? A resposta costuma dizer algo sobre o quanto a vida interior ainda tem espaço no cotidiano.'
+    }
+  }
+};
+
+let answers = {};
+
+function startQuestionnaire() {
+  document.getElementById('screen-welcome').classList.remove('active');
+  document.getElementById('screen-questions').classList.add('active');
+  renderQuestions();
+  sendHeight();
+}
+
+function renderQuestions() {
+  let html = '';
+  GROUPS.forEach(group => {
+    html += `<div class="q-group"><div class="q-group-label">${group.label}</div>`;
+    group.questions.forEach((q, i) => {
+      const qId = `${group.id}_${i}`;
+      html += `<div class="q-item"><div class="q-text">${q}</div><div class="q-options">`;
+      SCALE.forEach((label, val) => {
+        html += `<div class="q-option">
+          <input type="radio" name="${qId}" id="${qId}_${val}" value="${val+1}" onchange="recordAnswer('${qId}', ${val+1})">
+          <label for="${qId}_${val}">${label}</label>
+        </div>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('questions-container').innerHTML = html;
+}
+
+function recordAnswer(qId, val) {
+  answers[qId] = val;
+  const total = GROUPS.reduce((s, g) => s + g.questions.length, 0);
+  document.getElementById('progress-fill').style.width = Math.round((Object.keys(answers).length / total) * 100) + '%';
+}
+
+function submitQuestionnaire() {
+  const total = GROUPS.reduce((s, g) => s + g.questions.length, 0);
+  if (Object.keys(answers).length < total) {
+    document.getElementById('q-warning').style.display = 'block';
+    return;
+  }
+  document.getElementById('q-warning').style.display = 'none';
+
+  const scores = {};
+  GROUPS.forEach(g => {
+    const vals = g.questions.map((_, i) => answers[`${g.id}_${i}`] || 1);
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    scores[g.id] = Math.round(((avg - 1) / 3) * 100);
+  });
+
+  renderResults(scores);
+  document.getElementById('screen-questions').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');
+  window.scrollTo(0, 0);
+  sendHeight();
+}
+
+function renderResults(scores) {
+  // Title
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const top = sorted[0][0];
+  const titleMap = {
+    exaustao: 'Um perfil com forte padrão de exaustão',
+    sentido: 'Um perfil marcado por ruptura de sentido',
+    reconhecimento: 'Um perfil em que o reconhecimento é central',
+    agir: 'Um perfil em que a qualidade do trabalho está em tensão',
+    seguranca: 'Um perfil com impacto do ambiente relacional',
+    interior: 'Um perfil com erosão da vida interior'
+  };
+  document.getElementById('r-title').textContent = titleMap[top] || 'Seu perfil de sofrimento no trabalho';
+
+  // Bars
+  let barsHtml = '';
+  GROUPS.forEach(g => {
+    const pct = scores[g.id];
+    const cls = pct >= 60 ? 'high' : pct >= 35 ? 'mid' : 'low';
+    barsHtml += `<div class="r-bar-item">
+      <div class="r-bar-meta"><span class="r-bar-name">${g.name}</span><span class="r-bar-pct">${pct}%</span></div>
+      <div class="r-bar-track"><div class="r-bar-fill ${cls}" style="width:0%" data-target="${pct}"></div></div>
+    </div>`;
+  });
+  document.getElementById('r-bars').innerHTML = barsHtml;
+  setTimeout(() => {
+    document.querySelectorAll('.r-bar-fill').forEach(b => { b.style.width = b.dataset.target + '%'; });
+    sendHeight();
+  }, 100);
+
+  // Cards — high first, then mid, skip low
+  let cardsHtml = '';
+  const sortedGroups = [...GROUPS].sort((a, b) => scores[b.id] - scores[a.id]);
+  let hasAnyCard = false;
+
+  sortedGroups.forEach(g => {
+    const pct = scores[g.id];
+    if (pct < 35) return;
+    hasAnyCard = true;
+    const level = pct >= 60 ? 'high' : 'mid';
+    const r = READINGS[g.id][level];
+    const tagLabel = pct >= 60 ? `Padrão predominante · ${pct}%` : `Padrão presente · ${pct}%`;
+    const reflectItems = r.reflect.map(q => `<li>${q}</li>`).join('');
+    cardsHtml += `<div class="r-card ${level}">
+      <div class="r-card-top">
+        <div class="r-card-tag">${tagLabel}</div>
+        <div class="r-card-name">${READINGS[g.id].name}</div>
+        <div class="r-card-explain">${r.explain}</div>
+      </div>
+      <div class="r-card-reflect">
+        <div class="r-card-reflect-label">Para refletir</div>
+        <ul>${reflectItems}</ul>
+      </div>
+      <div class="r-card-suggest">
+        <div class="r-card-suggest-label">O que a psicologia sugere</div>
+        <p>${r.suggest}</p>
+      </div>
+    </div>`;
+  });
+
+  if (!hasAnyCard) {
+    cardsHtml = `<div class="r-card"><div class="r-card-top"><div class="r-card-explain">Os padrões avaliados não aparecem de forma predominante no que você descreveu. Se algo ainda pesa e não coube nas afirmações acima, essa percepção em si é um dado válido que vale explorar.</div></div></div>`;
+  }
+  document.getElementById('r-cards').innerHTML = cardsHtml;
+
+  // Synthesis
+  const hasExaustao = scores.exaustao >= 60;
+  const hasSentido = scores.sentido >= 60;
+  const hasInterior = scores.interior >= 60;
+  const hasSeguranca = scores.seguranca >= 60;
+  const hasAgir = scores.agir >= 60;
+  const highDims = GROUPS.filter(g => scores[g.id] >= 60);
+  const midDims = GROUPS.filter(g => scores[g.id] >= 35 && scores[g.id] < 60);
+
+  let synth = '';
+  if (hasExaustao && hasSentido) {
+    synth += `<p>O perfil que você descreveu tem dois padrões simultâneos: <em>exaustão</em> e <em>ruptura de sentido</em>. Isso importa porque as intervenções para cada um são diferentes — e às vezes opostas. Descanso pode ajudar com a exaustão, mas não com a ruptura de sentido. Trabalhar o sentido sem antes endereçar a exaustão pode ser igualmente ineficaz. O sistema precisa de condições mínimas de recuperação antes de ter clareza para perguntar para onde quer ir.</p>`;
+  } else if (hasExaustao) {
+    synth += `<p>O padrão predominante é de exaustão. O próximo passo não é necessariamente encontrar mais sentido ou mudar de direção — é primeiro criar condições de recuperação real para que o sistema possa voltar a funcionar com clareza. Decisões importantes tomadas em estado de exaustão tendem a ser decisões reativas, não escolhas.</p>`;
+  } else if (hasSentido) {
+    synth += `<p>O padrão predominante é de ruptura de sentido, não de esgotamento. Isso é importante porque desilusão não responde a descanso. Ela pede um tipo diferente de atenção: compreender o que o trabalho representava, o que foi prometido e o que se perdeu, e o que está sendo pedido agora que ficou mais visível.</p>`;
+  } else if (highDims.length > 0) {
+    const names = highDims.map(g => g.name.toLowerCase()).join(' e ');
+    synth += `<p>Os padrões predominantes no que você descreveu estão nas dimensões de <em>${names}</em>. Cada uma dessas dimensões tem mecanismos específicos — e compreendê-los separadamente costuma ser mais útil do que tentar resolver tudo de uma vez.</p>`;
+  } else if (midDims.length > 0) {
+    synth += `<p>Nenhum padrão aparece como dominante, mas há presença em múltiplas dimensões. Isso pode indicar um sofrimento mais difuso, ainda em processo de instalação, ou que já passou do pico mas ainda deixa rastro. Às vezes o sofrimento distribuído é mais difícil de nomear — e nomear é o primeiro passo.</p>`;
+  } else {
+    synth += `<p>Os padrões avaliados aparecem em baixa intensidade no que você descreveu. Se algo ainda pesa e não coube nas afirmações acima, essa percepção em si é um dado válido. Nem todo sofrimento cabe em categorias.</p>`;
+  }
+
+  if (hasInterior && (hasExaustao || hasSentido)) {
+    synth += `<p>A erosão da vida interior aparece junto com outros padrões no seu perfil. Isso não é coincidência: quando o sistema nervoso está em demanda crônica e o sentido está em crise, a vida interior costuma ser a primeira a perder espaço. Reconectar com ela não é um passo final — muitas vezes é o que torna os outros passos possíveis.</p>`;
+  } else if (hasInterior) {
+    synth += `<p>A vida interior aparece como padrão predominante. Quando é difícil saber o que se quer fora das demandas do trabalho, a dificuldade não é de clareza — é de reconexão com uma parte de si que foi gradualmente deslocada. Isso não se resolve com mais eficiência ou mais planejamento.</p>`;
+  }
+
+  if (hasSeguranca && highDims.length > 1) {
+    synth += `<p>A dimensão de segurança psicológica aparece no seu perfil junto com outros padrões. Ambientes onde é custoso falar o que se pensa não apenas geram desconforto: eles contribuem ativamente para outros padrões de sofrimento, porque a supressão crônica da voz tem custo sobre a identidade e sobre a vida interior.</p>`;
+  }
+
+  document.getElementById('r-synthesis').innerHTML = `<div class="eyebrow">Leitura integrada</div>${synth}`;
+
+  // Next step
+  let nextText = '';
+  if (hasExaustao && hasSentido) {
+    nextText = 'Um possível próximo passo: antes de tomar qualquer decisão sobre o trabalho, identificar o que seria necessário para criar uma condição mínima de recuperação. Não como solução, mas como pré-condição para pensar com mais clareza.';
+  } else if (hasExaustao) {
+    nextText = 'Um possível próximo passo: nomear o que, concretamente, está consumindo mais energia — e questionar o que poderia ser removido ou reduzido, mesmo que temporariamente. Não como solução definitiva, mas como primeiro movimento.';
+  } else if (hasSentido) {
+    nextText = 'Um possível próximo passo: escrever — para si mesma, sem objetivo de compartilhar — o que o trabalho prometia ser quando você começou. O que você esperava que ele fosse. Às vezes nomear a promessa ajuda a compreender a ruptura.';
+  } else if (hasInterior) {
+    nextText = 'Um possível próximo passo: reservar um momento por dia, pequeno, que não precise produzir nada — sem tela, sem lista, sem objetivo. Observar o que surge. E o que não surge.';
+  } else if (hasAgir) {
+    nextText = 'Um possível próximo passo: identificar uma situação recente em que você sabia como fazer algo melhor mas não pôde. Nomear especificamente o que impediu. O nível de clareza que isso traz costuma revelar se o impedimento é externo, interno, ou os dois.';
+  } else if (hasSeguranca) {
+    nextText = 'Um possível próximo passo: identificar uma coisa que você gostaria de dizer no trabalho mas não diz. E questionar: o que especificamente você teme que aconteceria se dissesse? Colocar em palavras o custo percebido tende a torná-lo mais examinável.';
+  } else {
+    nextText = 'Um possível próximo passo: conversar com alguém de confiança — ou com um profissional — sobre o que apareceu nessa reflexão. Às vezes nomear em voz alta o que estava só dentro da cabeça muda a percepção do que está acontecendo.';
+  }
+
+  document.getElementById('r-next').innerHTML = `
+    <div class="r-next-label">Um possível próximo passo</div>
+    <p>${nextText}</p>`;
+
+  setTimeout(sendHeight, 700);
+}
+
+function restart() {
+  answers = {};
+  document.getElementById('screen-results').classList.remove('active');
+  document.getElementById('screen-welcome').classList.add('active');
+  document.getElementById('progress-fill').style.width = '0%';
+  window.scrollTo(0, 0);
+  sendHeight();
+}
+
+function sendHeight() {
+  setTimeout(() => {
+    window.parent.postMessage({ type: 'resize', height: document.body.scrollHeight }, '*');
+  }, 100);
+}
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(sendHeight).observe(document.body);
+}
+sendHeight();
+</script>
+</body>
+</html>
